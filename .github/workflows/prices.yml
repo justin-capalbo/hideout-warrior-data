@@ -1,0 +1,33 @@
+name: Prices
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency: prices
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the last day of prices
+        run: |
+          mkdir live
+          if git fetch --depth 1 origin live; then git show FETCH_HEAD:history.json > live/history.json; fi
+      - run: python3 update.py live
+      # The branch "live" always holds one commit, so the repository stays small.
+      - name: Publish
+        run: |
+          cd live
+          git init -q -b live
+          git add prices.json history.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Prices"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" live
