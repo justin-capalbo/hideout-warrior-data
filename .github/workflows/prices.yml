@@ -5,7 +5,7 @@ on:
     - cron: "11,41 * * * *"
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [live]
 
 permissions:
   contents: write
@@ -18,16 +18,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Get the last day of prices
+      - name: Get the last files
         run: |
-          mkdir live
-          if git fetch --depth 1 origin live; then git show FETCH_HEAD:history.json > live/history.json; fi
-      - run: python3 update.py live
-      # The branch "live" always holds one commit, so the repository stays small.
+          mkdir out
+          if git fetch --depth 1 origin prices; then git archive FETCH_HEAD | tar -x -C out; fi
+      - run: python3 update.py out
+      # The branch "prices" always holds one commit, so the repository stays small.
       - name: Publish
         run: |
-          cd live
-          git init -q -b live
-          git add prices.json history.json
+          cd out
+          git init -q -b prices
+          git add prices.json history.json market.json
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Prices"
-          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" live
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prices
