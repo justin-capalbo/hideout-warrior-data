@@ -30,4 +30,4 @@ jobs:
           git init -q -b prices
           git add prices.json history.json
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Prices"
-          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" live
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prices
