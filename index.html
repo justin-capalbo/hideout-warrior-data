@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hideout Warrior</title>
+<meta name="claude:search" content="Hideout Warrior, a Windows app that tracks your Path of Exile 2 currency: download, install, first sync">
+<meta name="description" content="A Windows app that reads your currency list in Path of Exile 2 and shows what it is worth over time.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.png">
+<style>
+@font-face { font-family: Alegreya; src: url(alegreya-sans-regular.woff2); font-weight: 400; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(alegreya-sans-bold.woff2); font-weight: 700; font-display: swap; }
+:root { color-scheme: light; --page: #f3f2ef; --panel: #e5e3de; --ink: #23211e; --soft: #5c5852; --line: #c9c5bd; --blue: #1c5f8f; --on-blue: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --page: #1f1d1b; --panel: #2c2a27; --ink: #edeae4; --soft: #b3ada3; --line: #47433e; --blue: #8cc8ef; --on-blue: #14202a; } }
+:root[data-theme="dark"] { color-scheme: dark; --page: #1f1d1b; --panel: #2c2a27; --ink: #edeae4; --soft: #b3ada3; --line: #47433e; --blue: #8cc8ef; --on-blue: #14202a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 19px/1.5 Alegreya, "Segoe UI", sans-serif; font-variant-numeric: lining-nums; }
+main, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+main { padding-top: 48px; }
+h1 { font-size: clamp(42px, 7vw, 68px); line-height: 1; margin: 0 0 16px; }
+h2 { font-size: 32px; line-height: 1.15; margin: 72px 0 16px; }
+h3 { font-size: 21px; margin: 28px 0 4px; }
+p, li, dd { max-width: 66ch; }
+p { margin: 0 0 14px; }
+a { color: var(--blue); }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.lead { font-size: 23px; max-width: 46ch; }
+.downloads { display: flex; flex-wrap: wrap; gap: 14px; margin: 24px 0 12px; }
+.downloads a { padding: 12px 22px; border: 2px solid var(--blue); border-radius: 6px; font-weight: 700; text-decoration: none; }
+.downloads a:first-child { background: var(--blue); color: var(--on-blue); }
+.downloads span { display: block; font-weight: 400; font-size: 17px; }
+.soft { color: var(--soft); font-size: 17px; }
+.shot { margin: 36px 0 0; }
+figcaption { color: var(--soft); font-size: 17px; margin-top: 8px; }
+ol { padding-left: 1.4em; margin: 0; }
+li { margin-bottom: 12px; padding-left: 4px; }
+li::marker { font-weight: 700; color: var(--blue); }
+kbd { font: inherit; font-weight: 700; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 7px; white-space: nowrap; }
+.sync { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.sync figure { margin: 0; }
+dl { margin: 0; }
+dt { font-weight: 700; margin-top: 18px; }
+dd { margin: 2px 0 0; }
+footer { margin-top: 72px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) { main { padding-top: 32px; } .sync { grid-template-columns: 1fr; } .downloads a { width: 100%; } h2 { margin-top: 52px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hideout Warrior</h1>
+  <p class="lead">Press a key on Ange's list in Path of Exile 2. The app counts your currency, prices it, and shows how your wealth changes from session to session.</p>
+  <div class="downloads">
+    <a href="downloads/HideoutWarrior-0.5.2-setup.exe">Download the installer<span>For most people, 21 MB</span></a>
+    <a href="downloads/HideoutWarrior-0.5.2-portable.zip">Download the portable zip<span>Nothing to install, 27 MB</span></a>
+  </div>
+  <p class="soft">Version 0.5.2, for Windows 10 and 11. This is an early version, so check the counts before you save them.</p>
+  <figure class="shot"><img src="wealth.webp" width="1600" height="1442" alt="The Wealth tab: a net worth graph over six days with a period selected, and what was gained in it"><figcaption>Drag across the graph to see what you gained in that time. The numbers here are made up.</figcaption></figure>
+
+  <h2>Install it</h2>
+  <p>Windows warns you because the app isn't signed, which costs money every year. Click <b>More info</b>, then <b>Run anyway</b>. Your browser may also ask whether to keep the file.</p>
+  <h3>With the installer</h3>
+  <p>Run the file and follow the steps. Then start Hideout Warrior from the Start menu.</p>
+  <h3>With the portable zip</h3>
+  <p>Unzip everything into its own folder, in a place you can write to. Program Files won't work. Then start <b>hideout-warrior.exe</b>. Everything it saves stays in the <b>data</b> folder next to it.</p>
+
+  <h2>Your first sync</h2>
+  <div class="sync">
+    <ol>
+      <li>Set Path of Exile 2 to borderless window mode.</li>
+      <li>Go to your hideout, open your stash and <b>click every public tab once</b>. Do this again each time you enter your hideout. Until you do, items in those tabs are missing from Ange's list.</li>
+      <li>Talk to Ange, open the <b>I Have</b> list and pick <b>Owned</b> on the left.</li>
+      <li>Press <kbd>Ctrl+F9</kbd>. A message over the game says how many items it read.</li>
+      <li>Scroll down and press it again, until the message says you have the whole list.</li>
+      <li>Press <kbd>Ctrl+F10</kbd> to open the app. Check the counts on the <b>Review</b> tab, fix any that are wrong, and save.</li>
+    </ol>
+    <figure><img src="ange-owned.jpg" width="884" height="852" alt="Ange's I Have list with Owned selected on the left"><figcaption>The list to have open when you press the key. The counts here are made up.</figcaption></figure>
+  </div>
+  <p style="margin-top:24px">The graph starts with your second sync. Both keys can be changed on the <b>Settings</b> tab.</p>
+  <figure class="shot"><img src="holdings.webp" width="1600" height="442" alt="Favorites on the Holdings tab, with count, price, 24 hour change and worth"><figcaption>The Holdings tab lists every item with its price and what your stack is worth.</figcaption></figure>
+
+  <h2>What it does on your PC</h2>
+  <dl>
+    <dt>In the game</dt><dd>It takes one picture of the game each time you press the key. It never reads the game's memory and never clicks or types for you.</dd>
+    <dt>Your data</dt><dd>Your counts and history stay on your PC.</dd>
+    <dt>Online</dt><dd>It downloads a price file every 15 minutes. Prices come from poe.ninja for the Conquerors of Wraeclast league, and the app shows how old they are.</dd>
+  </dl>
+
+  <h2>If something goes wrong</h2>
+  <dl>
+    <dt>The window is gone</dt><dd>Closing it leaves the app running. Press <kbd>Ctrl+F10</kbd> in the game, or use the icon next to the clock. Quit from that icon too.</dd>
+    <dt>No window opens at all</dt><dd>The app needs Microsoft's WebView2, which most PCs already have. Get the "Evergreen Bootstrapper" from <a href="https://developer.microsoft.com/microsoft-edge/webview2">Microsoft's page</a>.</dd>
+    <dt>Items are missing or wrong</dt><dd>Click through your public stash tabs again and take new pictures. The app has only been tested in English at 2560x1440. HDR and other languages are untested.</dd>
+    <dt>You want the newest version</dt><dd>Quit the app from the icon next to the clock. Then run the new installer, or unzip the new version over your old folder. Your history is kept.</dd>
+  </dl>
+</main>
+<footer class="soft">This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</footer>
+</body>
+</html>
