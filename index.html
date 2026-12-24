@@ -7,46 +7,10 @@
 <meta name="description" content="A Windows app that reads your currency list in Path of Exile 2 and shows what it is worth over time.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="icon.png">
-<style>
-@font-face { font-family: Alegreya; src: url(alegreya-sans-regular.woff2); font-weight: 400; font-display: swap; }
-@font-face { font-family: Alegreya; src: url(alegreya-sans-bold.woff2); font-weight: 700; font-display: swap; }
-:root { color-scheme: light; --page: #f3f2ef; --panel: #e5e3de; --ink: #23211e; --soft: #5c5852; --line: #c9c5bd; --blue: #1c5f8f; --on-blue: #fff; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --page: #1f1d1b; --panel: #2c2a27; --ink: #edeae4; --soft: #b3ada3; --line: #47433e; --blue: #8cc8ef; --on-blue: #14202a; } }
-:root[data-theme="dark"] { color-scheme: dark; --page: #1f1d1b; --panel: #2c2a27; --ink: #edeae4; --soft: #b3ada3; --line: #47433e; --blue: #8cc8ef; --on-blue: #14202a; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 19px/1.5 Alegreya, "Segoe UI", sans-serif; font-variant-numeric: lining-nums; }
-main, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-main { padding-top: 48px; }
-h1 { font-size: clamp(42px, 7vw, 68px); line-height: 1; margin: 0 0 16px; }
-h2 { font-size: 32px; line-height: 1.15; margin: 72px 0 16px; }
-h3 { font-size: 21px; margin: 28px 0 4px; }
-p, li, dd { max-width: 66ch; }
-p { margin: 0 0 14px; }
-a { color: var(--blue); }
-a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-img { display: block; width: 100%; height: auto; border-radius: 6px; }
-.lead { font-size: 23px; max-width: 46ch; }
-.downloads { display: flex; flex-wrap: wrap; gap: 14px; margin: 24px 0 12px; }
-.downloads a { padding: 12px 22px; border: 2px solid var(--blue); border-radius: 6px; font-weight: 700; text-decoration: none; }
-.downloads a:first-child { background: var(--blue); color: var(--on-blue); }
-.downloads span { display: block; font-weight: 400; font-size: 17px; }
-.soft { color: var(--soft); font-size: 17px; }
-.shot { margin: 36px 0 0; }
-figcaption { color: var(--soft); font-size: 17px; margin-top: 8px; }
-ol { padding-left: 1.4em; margin: 0; }
-li { margin-bottom: 12px; padding-left: 4px; }
-li::marker { font-weight: 700; color: var(--blue); }
-kbd { font: inherit; font-weight: 700; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 7px; white-space: nowrap; }
-.sync { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-.sync figure { margin: 0; }
-dl { margin: 0; }
-dt { font-weight: 700; margin-top: 18px; }
-dd { margin: 2px 0 0; }
-footer { margin-top: 72px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--line); }
-@media (max-width: 760px) { main { padding-top: 32px; } .sync { grid-template-columns: 1fr; } .downloads a { width: 100%; } h2 { margin-top: 52px; } }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav aria-label="Pages"><a href="index.html" aria-current="page">Download and guide</a><a href="history.html">Version history</a></nav>
 <main>
   <h1>Hideout Warrior</h1>
   <p class="lead">Press a key on Ange's list in Path of Exile 2. The app counts your currency, prices it, and shows how your wealth changes from session to session.</p>
